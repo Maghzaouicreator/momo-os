@@ -57,6 +57,8 @@ npm run demo
 
 No account, no key, no database to install. To use it with your own life, follow [Run your own copy](docs/self-hosting.md).
 
+To run the tests: `npm test` needs nothing else installed. `npm run test:api` plays a full check-in against a local server.
+
 ## How it's built
 
 ```mermaid
@@ -91,15 +93,13 @@ React and TypeScript on the front, Postgres and Deno edge functions on Supabase 
 - **The prompt is a product, so it's tested.** Fifteen conversations, scored: [`evals`](evals).
 - **[The instructions](prompts/project-instructions.md)** are plain Markdown. Change how Momo behaves without touching code.
 
-## Does it work?
+## How I tested it
 
-Most of this product is a prompt and a set of tools, and neither fails loudly. So fifteen conversations run against the real server and get scored, by counting where possible and by a second model where not.
+I've been using Momo OS myself since October. To check how Claude behaves, I also ran 15 conversations with a made-up person, scored the replies, fixed what I could and ran them again.
 
 <img src="docs/images/readme/score.webp" alt="95 of 98 checks pass; the first run got 80 of 97. A typical reply is 53 words; it used to be 156." width="100%">
 
-The two runs differ in a few checks. [What failed, what changed, and what still fails](evals/README.md)
-
-`npm test` runs the logic and demo tests with nothing else installed. `npm run test:api` plays a full check-in against a local server: 57 checks.
+[See what failed, what I changed and what still fails](evals/README.md)
 
 ## What's where
 
