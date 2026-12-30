@@ -64,9 +64,9 @@ No account, no key, no database to install. To use it with your own life, follow
 flowchart TB
   you([You]) -->|talk| claude[Claude app]
   you -->|talk or tap| app[Momo OS app]
-  claude -->|MCP, 42 tools| tools
+  claude -->|"&nbsp;&nbsp;MCP, 42 tools&nbsp;&nbsp;"| tools
   app -->|chat| agent[Agent loop]
-  agent -->|Messages API| api[Claude API]
+  agent -->|"&nbsp;&nbsp;Messages API&nbsp;&nbsp;"| api[Claude API]
   agent --> tools[Tool handlers]
   tools --> db[(Postgres)]
   app -->|row-level security| db
