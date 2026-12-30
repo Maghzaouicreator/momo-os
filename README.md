@@ -1,26 +1,25 @@
-# Momo OS
+<img src="docs/images/readme/hero.webp" alt="Momo OS. For everything you meant to do. Talk for two minutes a day, Claude does the rest." width="100%">
 
-**Talk for two minutes a day. Claude remembers, sorts and prepares, so you only do the parts that need you.**
+<p align="center">
+  <a href="https://maghzaouicreator.github.io/momo-os/"><img src="docs/images/readme/go-demo.webp" alt="Try the demo" height="42"></a>&nbsp;
+  <a href="docs/momo-os.mp4"><img src="docs/images/readme/go-film.webp" alt="Watch the film" height="42"></a>&nbsp;
+  <a href="docs/self-hosting.md"><img src="docs/images/readme/go-own.webp" alt="Run your own" height="42"></a>&nbsp;
+  <a href="docs/case-study.md"><img src="docs/images/readme/go-study.webp" alt="The case study" height="42"></a>
+</p>
+
+**Momo OS is a personal operating system you talk to.** Claude remembers, sorts and prepares, so you only do the parts that need you. The demo is the whole app with a made-up person's life in it. It runs entirely in your browser, so tap anything.
 
 [![Say how the day went once: the run, the dentist and the to-do all land where they belong](docs/images/film.gif)](docs/momo-os.mp4)
 
-[Watch the full film](docs/momo-os.mp4) (2 min 15 s, with sound)
-
-[**Try the demo**](https://maghzaouicreator.github.io/momo-os/) · [Run your own](docs/self-hosting.md) · [The case study](docs/case-study.md)
-
-The demo is the whole app with a made-up person's life in it. It runs entirely in your browser, so tap anything.
-
-| Morning | Evening | Growth | People |
-|---|---|---|---|
-| ![Today in the morning: when to leave, and five to-dos](docs/images/today.jpg) | ![Today in the evening: the check-in](docs/images/evening.jpg) | ![Growth: this week's course suggestions](docs/images/growth.jpg) | ![People: who to keep close, birthdays and gifts](docs/images/people.jpg) |
+<p align="center"><sub><a href="docs/momo-os.mp4">The full film</a> is 2 min 15 s, with sound.</sub></p>
 
 ## What it does
 
-You say this:
-
-> Tired today, skipped my run. Soccer ran late again, so no Python. The dentist moved to 11 tomorrow. And I need to ask Leo his jacket size.
+<img src="docs/images/readme/say.webp" alt="You say: Tired today, skipped my run. Soccer ran late again, so no Python. The dentist moved to 11 tomorrow. And I need to ask Leo his jacket size. Momo OS logs the skipped run, moves the dentist and says to leave at 10:25, plans the message to Leo for tomorrow at 6:30 pm, and writes tomorrow's brief." width="100%">
 
 Claude logs the skipped run with its reason, notices that soccer keeps winning over Python, moves the appointment, works out when to leave, saves the to-do and writes tomorrow's brief. You get two or three sentences back, and every change has an Undo.
+
+<img src="docs/images/readme/screens.webp" alt="Four iPhones: the morning with when to leave, the evening check-in, this week's course picks, and the people to keep close" width="100%">
 
 | | |
 |---|---|
@@ -35,7 +34,7 @@ Claude logs the skipped run with its reason, notices that soccer keeps winning o
 
 Turn off what you don't want. It stays out of sight.
 
-![Momo OS on a laptop: the day, the schedule and what's waiting for tonight](docs/images/desktop.jpg)
+<img src="docs/images/readme/laptop.webp" alt="Momo OS on a laptop: the day, the schedule and what's waiting for tonight" width="100%">
 
 ## Two ways to connect
 
@@ -61,6 +60,7 @@ No account, no key, no database to install. To use it with your own life, follow
 ## How it's built
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Inter, -apple-system, sans-serif", "primaryColor": "#f7f1e8", "primaryTextColor": "#1c1b1a", "primaryBorderColor": "#d9cfbf", "lineColor": "#8d8a85", "edgeLabelBackground": "#f7f1e8", "tertiaryTextColor": "#1c1b1a"}}}%%
 flowchart LR
   you([You]) -->|talk| claude[Claude app]
   you -->|talk or tap| app[Momo OS app]
@@ -71,6 +71,16 @@ flowchart LR
   tools --> db[(Postgres)]
   app -->|row-level security| db
   db --> log[Change log and Undo]
+  classDef lilac fill:#dfddff,stroke:#c4c0ff,color:#1c1b1a
+  classDef amber fill:#ffc777,stroke:#f0b15a,color:#1c1b1a
+  classDef peach fill:#ffd3a8,stroke:#f2bd8b,color:#1c1b1a
+  classDef mint fill:#bff0d8,stroke:#9fdcc0,color:#1c1b1a
+  classDef indigo fill:#4a45ee,stroke:#4a45ee,color:#ffffff
+  class you amber
+  class claude,api lilac
+  class app,agent peach
+  class tools indigo
+  class db,log mint
 ```
 
 React and TypeScript on the front, Postgres and Deno edge functions on Supabase behind it. Some parts worth opening:
@@ -85,10 +95,7 @@ React and TypeScript on the front, Postgres and Deno edge functions on Supabase 
 
 Most of this product is a prompt and a set of tools, and neither fails loudly. So fifteen conversations run against the real server and get scored, by counting where possible and by a second model where not.
 
-| | First run | After |
-|---|---|---|
-| Checks passed | 80 of 97 | **95 of 98** |
-| Typical reply | 156 words | **53 words** |
+<img src="docs/images/readme/score.webp" alt="95 of 98 checks pass; the first run got 80 of 97. A typical reply is 53 words; it used to be 156." width="100%">
 
 The two runs differ in a few checks. [What failed, what changed, and what still fails](evals/README.md)
 
@@ -110,3 +117,5 @@ docs/        self-hosting, case study, design decisions, glossary
 Built by Mohamed Maghzaoui with [Claude Code](https://claude.com/claude-code). The look is inspired by Oura's app; the project isn't affiliated with Oura or Anthropic. Third-party code is listed in [NOTICES.md](NOTICES.md).
 
 [MIT license](LICENSE)
+
+<img src="docs/images/readme/end.webp" alt="Momo OS. Do what you say." width="100%">
