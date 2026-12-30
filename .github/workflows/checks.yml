@@ -30,6 +30,11 @@ jobs:
       - run: npm test
       - run: deno check --node-modules-dir=none supabase/functions/*/index.ts
       - run: npm --prefix app run build:demo -- --base=/${{ github.event.repository.name }}/
+      - name: Put the film next to the demo
+        run: |
+          mkdir app/dist-demo/film
+          cp docs/film.html app/dist-demo/film/index.html
+          cp docs/momo-os.mp4 docs/images/film.jpg app/dist-demo/film/
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

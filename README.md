@@ -2,16 +2,16 @@
 
 <p align="center">
   <a href="https://maghzaouicreator.github.io/momo-os/"><img src="docs/images/readme/go-demo.webp" alt="Try the demo" height="42"></a>&nbsp;
-  <a href="docs/momo-os.mp4"><img src="docs/images/readme/go-film.webp" alt="Watch the film" height="42"></a>&nbsp;
+  <a href="https://maghzaouicreator.github.io/momo-os/film/"><img src="docs/images/readme/go-film.webp" alt="Watch the film" height="42"></a>&nbsp;
   <a href="docs/self-hosting.md"><img src="docs/images/readme/go-own.webp" alt="Run your own" height="42"></a>&nbsp;
   <a href="docs/case-study.md"><img src="docs/images/readme/go-study.webp" alt="The case study" height="42"></a>
 </p>
 
 **Momo OS is a personal operating system you talk to.** Claude remembers, sorts and prepares, so you only do the parts that need you. The demo is the whole app with a made-up person's life in it. It runs entirely in your browser, so tap anything.
 
-[![Say how the day went once: the run, the dentist and the to-do all land where they belong](docs/images/film.gif)](docs/momo-os.mp4)
+<a href="https://maghzaouicreator.github.io/momo-os/film/"><img src="docs/images/film.gif" alt="Say how the day went once: the run, the dentist and the to-do all land where they belong" width="100%"></a>
 
-<p align="center"><sub><a href="docs/momo-os.mp4">The full film</a> is 2 min 15 s, with sound.</sub></p>
+<p align="center"><sub><a href="https://maghzaouicreator.github.io/momo-os/film/">The full film</a> is 2 min 15 s, with sound.</sub></p>
 
 ## What it does
 
@@ -61,7 +61,7 @@ No account, no key, no database to install. To use it with your own life, follow
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "Inter, -apple-system, sans-serif", "primaryColor": "#f7f1e8", "primaryTextColor": "#1c1b1a", "primaryBorderColor": "#d9cfbf", "lineColor": "#8d8a85", "edgeLabelBackground": "#f7f1e8", "tertiaryTextColor": "#1c1b1a"}}}%%
-flowchart LR
+flowchart TB
   you([You]) -->|talk| claude[Claude app]
   you -->|talk or tap| app[Momo OS app]
   claude -->|MCP, 42 tools| tools

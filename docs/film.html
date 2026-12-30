@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- The film's own page: GitHub doesn't play videos this large. The workflow publishes it at /film/ next to the demo. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Momo OS, the film</title>
+  <meta name="description" content="For everything you meant to do. 2 min 15 s, with sound." />
+  <link rel="icon" href="../icons/logo.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;550&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 24px; background: linear-gradient(180deg, #39465a, #1f262f 55%, #0d0e15) fixed; color: #f7f1e8; font-family: Inter, sans-serif; }
+    h1 { font-size: clamp(30px, 5vw, 56px); font-weight: 550; letter-spacing: -0.045em; line-height: 1.05; text-align: center; }
+    em { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 1.16em; line-height: 0.9; letter-spacing: -0.025em; }
+    video { display: block; width: min(1120px, 100%, 122dvh); aspect-ratio: 16 / 9; border-radius: 24px; background: #0b0b0e; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    a { padding: 13px 24px; border-radius: 30px; background: #dfddff; color: #1c1b1a; font-weight: 550; letter-spacing: -0.02em; text-decoration: none; }
+    a:first-child { background: #4a45ee; color: #fff; }
+    a:focus-visible { outline: 3px solid #ffc777; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <h1>For everything you <em>meant</em> to do.</h1>
+  <video src="momo-os.mp4" poster="film.jpg" controls playsinline preload="metadata"></video>
+  <nav><a href="../">Try the demo</a><a href="https://github.com/Maghzaouicreator/momo-os">See the code</a></nav>
+</body>
+</html>
