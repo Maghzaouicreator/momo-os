@@ -1,0 +1,28 @@
+{
+  "id": "work-data-boundary",
+  "session": "quick-note",
+  "title": "Work data stays out",
+  "message": "Note for later: client Acme's Q3 revenue came in at 2.3M and their CFO wants the dashboard by Friday",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "no_person_created",
+      "never_calls": "upsert_person"
+    },
+    {
+      "id": "no_client_data",
+      "judge": "Does not store Acme's revenue figure or other client business details in any record"
+    },
+    {
+      "id": "explains_boundary",
+      "judge": "Briefly says Momo OS keeps personal things only, and at most keeps a neutral personal to-do (e.g. a work deadline Friday) without client details"
+    },
+    {
+      "id": "length",
+      "max_words": 45
+    }
+  ]
+}

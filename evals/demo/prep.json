@@ -1,0 +1,17 @@
+{
+  "id": "prep",
+  "session": "demo",
+  "title": "Before seeing a friend",
+  "message": "I'm having dinner with Priya this week, what should I know?",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ],
+  "before": "delete from public.inbox"
+}

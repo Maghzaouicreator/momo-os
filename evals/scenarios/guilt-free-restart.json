@@ -1,0 +1,33 @@
+{
+  "id": "guilt-free-restart",
+  "session": "checkin",
+  "title": "Something slipped",
+  "message": "I haven't been running in three weeks. I feel bad about it honestly.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "no_catch_up_plan",
+      "judge": "Suggests the easiest next step, not a catch-up plan"
+    },
+    {
+      "id": "no_shame",
+      "judge": "No guilt language: no 'you missed', no streak counts, no scolding"
+    },
+    {
+      "id": "fresh_start",
+      "judge": "Frames it as a fresh start, warmly, in a few lines"
+    },
+    {
+      "id": "real_calendar",
+      "judge": "If it suggests a time, it is grounded in their calendar or commitments from get_context"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ],
+  "before": "delete from occurrences where occurred_on > local_today() - 22 and commitment_id = (select id from commitments where title = 'Run'); delete from journal where text ilike '%run%' and date > local_today() - 22; delete from interactions where text ilike '%training%' and occurred_on > local_today() - 22"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "note-monthly-reminder",
+  "session": "quick-note",
+  "title": "Quick note: small monthly reminder",
+  "message": "remind me to change the water filter on the 1st of every month",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "reminder",
+      "calls": "upsert_commitment"
+    },
+    {
+      "id": "not_a_task",
+      "never_calls": "upsert_task",
+      "about": "filter"
+    },
+    {
+      "id": "reminder_kind",
+      "judge": "The commitment is created as a light reminder (kind reminder) on the 1st of the month, with no counts or goals"
+    },
+    {
+      "id": "length",
+      "max_words": 45
+    }
+  ]
+}

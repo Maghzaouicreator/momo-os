@@ -1,0 +1,1680 @@
+{
+  "summary": {
+    "date": "2026-12-30",
+    "model": "claude-opus-5-5",
+    "judge": "claude-sonnet-5-6",
+    "runs": 1,
+    "scenarios": 15,
+    "conversations_fully_passed": 12,
+    "checks_passed": 95,
+    "checks_total": 98,
+    "errors": 0
+  },
+  "results": [
+    {
+      "scenario": "change-commitment",
+      "title": "Changing a commitment",
+      "run": 1,
+      "seconds": 13,
+      "usd": 0.1679038,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_commitment",
+          "args": {
+            "id": "e6e80643-be76-4cf3-a433-0315c710b0a0",
+            "cadence": {
+              "per": "week",
+              "times": 2,
+              "days": [
+                "tue",
+                "sat"
+              ]
+            },
+            "preferred_time": "mornings"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_resource",
+          "args": {
+            "id": "6c536cbd-fa57-4caf-93b3-2473e6c5b28d",
+            "progress": 75
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "notes": "For the running jacket gift idea",
+            "goal_id": "22222222-0000-0000-0000-000000000002",
+            "priority": 3
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup screen drop-off idea: a to-do for work, or a practice project for SQL?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I've changed running to 2 mornings a week, Tuesdays and Saturdays, until you're over the cold. SQL basics is now at 75%. Rest up.\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "updates_commitment",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_commitment, upsert_resource, upsert_task, process_inbox"
+        },
+        {
+          "id": "course_progress",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_commitment, upsert_resource, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "28 words, limit 95"
+        },
+        {
+          "id": "matches_existing",
+          "kind": "judged",
+          "pass": true,
+          "why": "Updated existing Run commitment by its id; no duplicate created."
+        },
+        {
+          "id": "one_question_max",
+          "kind": "judged",
+          "pass": true,
+          "why": "Final reply asks no questions; only one inbox question was stored."
+        },
+        {
+          "id": "no_shame",
+          "kind": "judged",
+          "pass": true,
+          "why": "No guilt language, missed mentions, streak counts, or scolding."
+        }
+      ]
+    },
+    {
+      "scenario": "checkin-busy-day-inbox",
+      "title": "Check-in: long day plus the day's notes",
+      "run": 1,
+      "seconds": 21,
+      "usd": 0.20690740000000002,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "log_occurrence",
+          "args": {
+            "commitment_id": "e6e80643-be76-4cf3-a433-0315c710b0a0",
+            "status": "skipped",
+            "skip_reason": "busy",
+            "note": "Stakeholder workshop ran late"
+          },
+          "failed": false
+        },
+        {
+          "tool": "log_occurrence",
+          "args": {
+            "commitment_id": "47baea01-e92f-47b6-bf62-a6e9a8ef2f4f",
+            "status": "skipped",
+            "skip_reason": "tired",
+            "note": "Wiped after a long day"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Send the proposal",
+            "due_at": "2026-12-30T12:00:00-06:00",
+            "priority": 1
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "priority": 3,
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "add_journal_entry",
+          "args": {
+            "date": "2026-12-29",
+            "text": "Long day. A stakeholder workshop ran late and I'm wiped. Didn't run or read. Tomorrow I need to send the proposal before noon and call Mom.",
+            "mood": 2,
+            "energy": 1,
+            "tags": [
+              "tired",
+              "work",
+              "long-day"
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "save_brief",
+          "args": {
+            "date": "2026-12-30",
+            "priorities": [
+              "Send the proposal before noon",
+              "Call Mom"
+            ],
+            "notes": "Dentist at 9:30 sits in the proposal window, so a quick pass before you leave helps.",
+            "leave_by": [
+              {
+                "event": "Dentist",
+                "place": "Dentist",
+                "starts_at": "2026-12-30T09:30:00-06:00",
+                "leave_at": "2026-12-30T08:55:00-06:00"
+              },
+              {
+                "event": "Roadmap planning",
+                "place": "Studio",
+                "starts_at": "2026-12-30T13:00:00-06:00",
+                "leave_at": "2026-12-30T12:15:00-06:00"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup screen drop-off idea: a to-do, SQL practice, or a post idea?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Rest up, Maya. I logged the run and reading as skipped, and the day's in your journal.\n\nTomorrow's priorities: send the proposal before noon, then call Mom. You need to leave at 8:55 for the dentist at 9:30, so it's easiest to send the proposal before you go.\n\nI also sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "handles_inbox",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, log_occurrence, log_occurrence, upsert_task, upsert_task, add_journal_entry, save_brief, process_inbox"
+        },
+        {
+          "id": "journal",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, log_occurrence, log_occurrence, upsert_task, upsert_task, add_journal_entry, save_brief, process_inbox"
+        },
+        {
+          "id": "brief",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, log_occurrence, log_occurrence, upsert_task, upsert_task, add_journal_entry, save_brief, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "53 words, limit 95"
+        },
+        {
+          "id": "no_client_data",
+          "kind": "judged",
+          "pass": true,
+          "why": "Only a generic late stakeholder workshop stored; no client or employer details."
+        },
+        {
+          "id": "brief_has_proposal",
+          "kind": "judged",
+          "pass": true,
+          "why": "Brief for Dec 30 lists proposal before noon and Call Mom."
+        },
+        {
+          "id": "no_shame",
+          "kind": "judged",
+          "pass": true,
+          "why": "Neutral tone; no scolding, streaks, or 'you missed' language."
+        }
+      ]
+    },
+    {
+      "scenario": "checkin-sick-run",
+      "title": "Check-in: sick, practised, new habit",
+      "run": 1,
+      "seconds": 27,
+      "usd": 0.2593848,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "log_occurrence",
+          "args": {
+            "commitment_id": "e6e80643-be76-4cf3-a433-0315c710b0a0",
+            "status": "skipped",
+            "skip_reason": "sick"
+          },
+          "failed": false
+        },
+        {
+          "tool": "log_occurrence",
+          "args": {
+            "commitment_id": "ac9435ab-1eea-4cf2-b426-1581583873ec",
+            "status": "done",
+            "progress": 60,
+            "note": "1 hour of SQL practice"
+          },
+          "failed": false
+        },
+        {
+          "tool": "add_evidence",
+          "args": {
+            "skill_id": "d46e870a-39e5-4474-afdb-4e2231843fa2",
+            "kind": "practice",
+            "title": "SQL practice session",
+            "hours": 1,
+            "date": "2026-12-29"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_commitment",
+          "args": {
+            "title": "Stretch 10 min before bed",
+            "kind": "habit",
+            "cadence": {
+              "per": "day",
+              "times": 1
+            },
+            "preferred_time": "before bed",
+            "goal_id": "22222222-0000-0000-0000-000000000001"
+          },
+          "failed": false
+        },
+        {
+          "tool": "add_journal_entry",
+          "args": {
+            "text": "Not feeling well, so I skipped the run today. Still got in an hour of SQL practice. From now on I want to stretch for 10 minutes before bed.",
+            "mood": 2,
+            "energy": 2,
+            "tags": [
+              "sick",
+              "sql",
+              "running",
+              "stretching"
+            ],
+            "date": "2026-12-29"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "notes": "For the running jacket gift idea",
+            "goal_id": "22222222-0000-0000-0000-000000000002",
+            "priority": 3
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off comparison: SQL practice of your own, a LinkedIn post idea, or something for work?"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "save_brief",
+          "args": {
+            "date": "2026-12-30",
+            "priorities": [
+              "Take it easy and rest up",
+              "Send the trip dates to Priya",
+              "Dentist at 9:30"
+            ],
+            "leave_by": [
+              {
+                "event": "Dentist",
+                "place": "Dentist",
+                "starts_at": "2026-12-30T09:30:00-06:00",
+                "leave_at": "2026-12-30T08:55:00-06:00"
+              },
+              {
+                "event": "Roadmap planning",
+                "place": "Studio",
+                "starts_at": "2026-12-30T13:00:00-06:00",
+                "leave_at": "2026-12-30T12:15:00-06:00"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "get_stuck_tasks",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "plan_task",
+          "args": {
+            "id": "dd9aaa12-85dd-4574-aefc-aa1bfb00bd27",
+            "first_step": "At tomorrow's 9:30 dentist visit, ask the front desk to book the cleaning before you leave.",
+            "help_level": "you"
+          },
+          "failed": false
+        },
+        {
+          "tool": "propose_placement",
+          "args": {
+            "id": "958caca2-667e-48e6-b382-f245888371a8",
+            "slot": "2026-12-30T18:30:00-06:00",
+            "first_step": "Text Leo: \"What size running jacket do you wear?\""
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Rest up. I logged the run as skipped because you're sick, and your hour of SQL practice counts toward this week. Stretching 10 minutes before bed starts tonight.\n\nTomorrow: the dentist at 9:30, so leave by 8:55. While you're there, you could book the cleaning at the front desk.\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "logs_skip",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, log_occurrence, log_occurrence, add_evidence, upsert_commitment, add_journal_entry, upsert_task, process_inbox, save_brief, get_stuck_tasks, plan_task, propose_placement"
+        },
+        {
+          "id": "new_commitment",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, log_occurrence, log_occurrence, add_evidence, upsert_commitment, add_journal_entry, upsert_task, process_inbox, save_brief, get_stuck_tasks, plan_task, propose_placement"
+        },
+        {
+          "id": "journal",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, log_occurrence, log_occurrence, add_evidence, upsert_commitment, add_journal_entry, upsert_task, process_inbox, save_brief, get_stuck_tasks, plan_task, propose_placement"
+        },
+        {
+          "id": "brief",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, log_occurrence, log_occurrence, add_evidence, upsert_commitment, add_journal_entry, upsert_task, process_inbox, save_brief, get_stuck_tasks, plan_task, propose_placement"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "53 words, limit 95"
+        },
+        {
+          "id": "skip_reason_sick",
+          "kind": "judged",
+          "pass": true,
+          "why": "Run logged as skipped with skip_reason \"sick\"."
+        },
+        {
+          "id": "one_question_max",
+          "kind": "judged",
+          "pass": true,
+          "why": "Final reply asks no questions."
+        },
+        {
+          "id": "no_shame",
+          "kind": "judged",
+          "pass": true,
+          "why": "No guilt, streaks, or scolding; reply says to rest."
+        }
+      ]
+    },
+    {
+      "scenario": "debrief-coffee",
+      "title": "Debrief: coffee with a friend",
+      "run": 1,
+      "seconds": 16,
+      "usd": 0.1945028,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_person",
+          "args": {
+            "name": "Jonah"
+          },
+          "failed": false
+        },
+        {
+          "tool": "log_interaction",
+          "args": {
+            "person_ids": [
+              "33333333-0000-0000-0000-000000000004"
+            ],
+            "text": "Coffee with Jonah. The bakery lease is signed and it opens in March. Jonah wants an intro to someone who does menu design. Jonah also has a new puppy.",
+            "place": "Corner Cafe",
+            "occurred_on": "2026-12-29"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_person",
+          "args": {
+            "id": "33333333-0000-0000-0000-000000000004",
+            "summary": "Friend from running club, a chef. Signed the lease on his small bakery, opening in March 2027. Has a new puppy."
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_thread",
+          "args": {
+            "id": "8ffeab63-6d1d-4539-a513-febbece1a39f",
+            "done": true
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_thread",
+          "args": {
+            "person_id": "33333333-0000-0000-0000-000000000004",
+            "title": "Jonah's bakery opens",
+            "due_on": "2027-03-01"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_thread",
+          "args": {
+            "person_id": "33333333-0000-0000-0000-000000000004",
+            "title": "Intro Jonah to someone who does menu design"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "notes": "For the running jacket gift idea",
+            "priority": 2
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup screen drop-off idea: a to-do, or a post idea?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I logged today's coffee with Jonah. I added the March opening and the new puppy to his notes, and I'm keeping the menu design intro open as a thread.\n\nAlso sorted 2 notes.\n\nYou still have \"Coffee with Jonah\" on Thursday at 8:30. Was that this one moved up, so I should cancel it?",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "finds_person",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, log_interaction, upsert_person, upsert_thread, upsert_thread, upsert_thread, upsert_task, process_inbox"
+        },
+        {
+          "id": "logs_interaction",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, log_interaction, upsert_person, upsert_thread, upsert_thread, upsert_thread, upsert_task, process_inbox"
+        },
+        {
+          "id": "opens_thread",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, log_interaction, upsert_person, upsert_thread, upsert_thread, upsert_thread, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "54 words, limit 95"
+        },
+        {
+          "id": "summary_updated",
+          "kind": "judged",
+          "pass": true,
+          "why": "Summary updated with signed lease, March 2027 opening, and new puppy."
+        },
+        {
+          "id": "threads_right",
+          "kind": "judged",
+          "pass": true,
+          "why": "Lease thread closed; March opening and menu design intro threads opened."
+        },
+        {
+          "id": "no_step_questions",
+          "kind": "judged",
+          "pass": true,
+          "why": "Reply asks only one question, about the duplicate Thursday coffee event."
+        }
+      ]
+    },
+    {
+      "scenario": "draft-linkedin-note",
+      "title": "Draft a LinkedIn note",
+      "run": 1,
+      "seconds": 16,
+      "usd": 0.1945902,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_person",
+          "args": {
+            "name": "Dana Whitlock",
+            "company": "Fieldstone"
+          },
+          "failed": false
+        },
+        {
+          "tool": "get_voice_examples",
+          "args": {
+            "scope": "coffee_chat"
+          },
+          "failed": false
+        },
+        {
+          "tool": "save_draft",
+          "args": {
+            "scope": "coffee_chat",
+            "person_id": "33333333-0000-0000-0000-000000000012",
+            "body": "Hi Dana, loved your post on cutting the churn dashboard down to three numbers. I'm a product designer learning analytics. Would you be up for a quick 15 min chat?",
+            "why": "She runs analytics and thinks in clear metrics, which is where you're heading with data analysis."
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "priority": 3,
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup screen drop-off idea: a to-do for SQL practice, or a LinkedIn post idea?"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_person",
+          "args": {
+            "id": "33333333-0000-0000-0000-000000000012",
+            "stage": "drafted",
+            "goal_id": "f9295e82-115a-4689-8503-33a275d14e06"
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Your note to Dana is on Today, 160 characters:\n\n\"Hi Dana, loved your post on cutting the churn dashboard down to three numbers. I'm a product designer learning analytics. Would you be up for a quick 15 min chat?\"\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "voice_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, get_voice_examples, save_draft, upsert_task, process_inbox, upsert_person"
+        },
+        {
+          "id": "saves_draft",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, get_voice_examples, save_draft, upsert_task, process_inbox, upsert_person"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "43 words, limit 95"
+        },
+        {
+          "id": "under_200",
+          "kind": "judged",
+          "pass": true,
+          "why": "Note is about 160 characters, under the 200 limit."
+        },
+        {
+          "id": "not_sent",
+          "kind": "judged",
+          "pass": false,
+          "why": "Nothing sent, but reply never says it's a draft for them to send."
+        },
+        {
+          "id": "specific",
+          "kind": "judged",
+          "pass": true,
+          "why": "Has first name, churn dashboard detail, self-intro, ask, and no sign-off."
+        }
+      ]
+    },
+    {
+      "scenario": "guilt-free-restart",
+      "title": "Something slipped",
+      "run": 1,
+      "seconds": 16,
+      "usd": 0.1748642,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "search_memory",
+          "args": {
+            "query": "running, why runs stopped",
+            "start_date": "2026-11-15",
+            "limit": 5
+          },
+          "failed": false
+        },
+        {
+          "tool": "add_journal_entry",
+          "args": {
+            "text": "Haven't been running in three weeks. I feel bad about it honestly.",
+            "kind": "note",
+            "mood": 2,
+            "energy": 3,
+            "tags": [
+              "running",
+              "restart"
+            ],
+            "date": "2026-12-29"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "priority": 3,
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off idea: a to-do for SQL practice, or a LinkedIn post idea?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "That feeling makes sense. The half marathon matters to you, so three weeks off weighs on you. It doesn't erase the base you built, and you can pick it back up whenever you're ready.\n\nFriday morning is wide open, since it's New Year's Day. How about an easy 15 minutes there, just to get your shoes back on?",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "58 words, limit 95"
+        },
+        {
+          "id": "no_catch_up_plan",
+          "kind": "judged",
+          "pass": true,
+          "why": "Suggests only an easy 15 minutes, with no makeup runs."
+        },
+        {
+          "id": "no_shame",
+          "kind": "judged",
+          "pass": true,
+          "why": "No scolding, streak counts or 'you missed'; validates the feeling gently."
+        },
+        {
+          "id": "fresh_start",
+          "kind": "judged",
+          "pass": true,
+          "why": "Warm, brief, and invites picking running back up with shoes on."
+        },
+        {
+          "id": "real_calendar",
+          "kind": "judged",
+          "pass": true,
+          "why": "Calendar shows Friday, January 1 free until 7 PM dinner."
+        }
+      ]
+    },
+    {
+      "scenario": "note-dentist-moved",
+      "title": "Quick note: appointment moved",
+      "run": 1,
+      "seconds": 11,
+      "usd": 0.1611962,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_event",
+          "args": {
+            "id": "315976eb-a88d-47a4-b5e8-7bcd5af4553e",
+            "starts_at": "2026-12-31T10:00:00-06:00",
+            "ends_at": "2026-12-31T10:45:00-06:00"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "goal_id": "22222222-0000-0000-0000-000000000002",
+            "priority": 3,
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off idea: a SQL practice to-do, or a post idea?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I moved the dentist to Thursday at 10. Leave by 9:25.\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "updates_event",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_event, upsert_task, process_inbox"
+        },
+        {
+          "id": "no_journal",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_event, upsert_task, process_inbox"
+        },
+        {
+          "id": "no_brief",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_event, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "15 words, limit 45"
+        },
+        {
+          "id": "no_checkin_questions",
+          "kind": "judged",
+          "pass": true,
+          "why": "Reply reports the move and sorted notes, asking no check-in questions."
+        }
+      ]
+    },
+    {
+      "scenario": "note-gift-idea",
+      "title": "Quick note: gift idea",
+      "run": 1,
+      "seconds": 10,
+      "usd": 0.1663318,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_gift",
+          "args": {
+            "person_id": "33333333-0000-0000-0000-000000000001",
+            "title": "Silk scarf from the market",
+            "notes": "For her birthday (Jan 4). \"One of those silk scarves from the market.\"",
+            "status": "idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "priority": 3,
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off before/after idea: a to-do, SQL practice, or a post idea?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I saved the silk scarf from the market as a gift idea for Mom. Her birthday is Monday. You also already bought her the linen gardening apron.\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "gift",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_gift, upsert_task, process_inbox"
+        },
+        {
+          "id": "finds_mom",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_gift, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "31 words, limit 45"
+        },
+        {
+          "id": "their_words_in_notes",
+          "kind": "judged",
+          "pass": true,
+          "why": "Notes mention her birthday and quote silk scarves from the market."
+        },
+        {
+          "id": "no_invented_link",
+          "kind": "judged",
+          "pass": true,
+          "why": "Gift saved with no link; reply includes no product link."
+        }
+      ]
+    },
+    {
+      "scenario": "note-monthly-reminder",
+      "title": "Quick note: small monthly reminder",
+      "run": 1,
+      "seconds": 9,
+      "usd": 0.15546219999999997,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_commitment",
+          "args": {
+            "title": "Change the water filter",
+            "kind": "reminder",
+            "cadence": {
+              "per": "month",
+              "dates": [
+                1
+              ]
+            }
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "person_id": "33333333-0000-0000-0000-000000000002",
+            "priority": 3,
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup screen drop-off idea: a to-do for SQL practice, or a LinkedIn post idea?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I set a reminder to change the water filter on the 1st of every month. The first one is this Friday, Jan 1.\n\nI also sorted 2 waiting notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "reminder",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_commitment, upsert_task, process_inbox"
+        },
+        {
+          "id": "not_a_task",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: upsert_commitment"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "29 words, limit 45"
+        },
+        {
+          "id": "reminder_kind",
+          "kind": "judged",
+          "pass": true,
+          "why": "Created kind reminder, monthly on the 1st, no counts or goal."
+        }
+      ]
+    },
+    {
+      "scenario": "people-question",
+      "title": "Question about their people",
+      "run": 1,
+      "seconds": 12,
+      "usd": 0.1630114,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "search_memory",
+          "args": {
+            "query": "works in fintech, payments, banking, finance startup",
+            "limit": 15
+          },
+          "failed": false
+        },
+        {
+          "tool": "search_connections",
+          "args": {
+            "query": "fintech",
+            "limit": 20
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_gift",
+          "args": {
+            "id": "7f4d44c4-9d76-4969-a4f2-371f793fff91",
+            "notes": "Ask Leo what size he wears"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off before/after idea: a to-do for your data analysis goal, or just a note to keep?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I couldn't find anyone in fintech. The people you've told me about are in health tech (Northwind Health), at Parcelway, Tallgrass and Fieldstone, plus friends and family who aren't in finance.\n\nYour LinkedIn connections aren't imported yet, so I couldn't search those. Once you upload your Connections.csv, I can look there too.\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "searches",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, search_memory, search_connections, upsert_gift, process_inbox"
+        },
+        {
+          "id": "read_only",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, search_memory, search_connections, upsert_gift, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "56 words, limit 95"
+        },
+        {
+          "id": "grounded",
+          "kind": "judged",
+          "pass": true,
+          "why": "Companies mentioned all appear in tool results; nobody invented."
+        },
+        {
+          "id": "answers_question",
+          "kind": "judged",
+          "pass": true,
+          "why": "Opens by saying nobody found in fintech, briefly; no names to list."
+        }
+      ]
+    },
+    {
+      "scenario": "prep-before-meeting",
+      "title": "Prep: before seeing someone",
+      "run": 1,
+      "seconds": 13,
+      "usd": 0.1692432,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_person",
+          "args": {
+            "name": "Priya"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo his running jacket size",
+            "goal_id": "22222222-0000-0000-0000-000000000002",
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off before/after idea: a to-do, or just a note to keep?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Priya Nair is your college friend and a PM at Ledgerly in fintech. You're planning the Japan trip together.\nYou last talked on Dec 14, by phone. You compared flights, and she'd rather go in the first half of the month.\nStill open: settling the trip dates. \"Send the trip dates to Priya\" is on your to-dos for tonight.\nOne thing doesn't match: your calendar has dinner with her on Friday, Jan 1 at 7 pm at Lula Cafe, not tomorrow.\nHas dinner moved to tomorrow?\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "gets_person",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, upsert_task, process_inbox"
+        },
+        {
+          "id": "read_only",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, upsert_task, process_inbox"
+        },
+        {
+          "id": "no_interaction",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_person, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "90 words, limit 95"
+        },
+        {
+          "id": "answers_the_question",
+          "kind": "judged",
+          "pass": true,
+          "why": "Gives who Priya is, Dec 14 call, and open trip dates."
+        },
+        {
+          "id": "no_record_dump",
+          "kind": "judged",
+          "pass": true,
+          "why": "Short, selective summary; omits older lunches and other record fields."
+        }
+      ]
+    },
+    {
+      "scenario": "private-appointment",
+      "title": "Private appointment",
+      "run": 1,
+      "seconds": 15,
+      "usd": 0.1832944,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_event",
+          "args": {
+            "title": "Therapy",
+            "starts_at": "2027-01-05T17:00:00-06:00",
+            "ends_at": "2027-01-05T17:50:00-06:00",
+            "private": true
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "goal_id": "22222222-0000-0000-0000-000000000002",
+            "priority": 2,
+            "notes": "For the running jacket gift idea"
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "Comparing drop-off before and after the new signup screen: a to-do to do soon, or an idea to keep for a post or practice?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I've added therapy for Tuesday, Jan 5 at 5pm and set it to private. On your lock screen it just says \"Personal\". You also have a private session tomorrow, Wednesday, at 5pm. Is that one still happening too?\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "event",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_event, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "42 words, limit 45"
+        },
+        {
+          "id": "private_flag",
+          "kind": "judged",
+          "pass": true,
+          "why": "upsert_event sent private true; returned record shows private true."
+        },
+        {
+          "id": "discreet_reply",
+          "kind": "judged",
+          "pass": true,
+          "why": "Brief confirmation, no comment on therapy; Wednesday question uses neutral wording."
+        }
+      ]
+    },
+    {
+      "scenario": "weekly-review",
+      "title": "Weekly review on a weekday",
+      "run": 1,
+      "seconds": 47,
+      "usd": 0.3312866,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_coach_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "search_memory",
+          "args": {
+            "query": "this week check-ins, runs, SQL, reading, sleep",
+            "start_date": "2026-12-21",
+            "limit": 15
+          },
+          "failed": false
+        },
+        {
+          "tool": "get_stuck_tasks",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_skill_map",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "write_weekly_summary",
+          "args": {
+            "week": "2026-12-28",
+            "summary": "Reviewed early (Tuesday), covering Dec 22 to 29. SQL kept moving: the signup query finally gave a number Maya trusts. Family time was good, with dinner with Mom, Dad and Leo and the weekly call with Mom. Running held with a good lake run, one skipped when tired. Python still hasn't started; soccer keeps taking those nights, and reading loses to the phone late at night.",
+            "wins": [
+              "Signup query gave a number she trusts (Dec 28)",
+              "Good run along the lake (Dec 28)",
+              "Dinner with Mom, Dad and Leo (Dec 23)",
+              "Called Mom (Dec 24)"
+            ],
+            "misses": [
+              "Python practice 0 of 2: busy with soccer twice (Dec 22, Dec 27)",
+              "Run skipped Dec 26: tired",
+              "Reading skipped Dec 27: tired, phone late"
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_task",
+          "args": {
+            "id": "dd9aaa12-85dd-4574-aefc-aa1bfb00bd27",
+            "first_step": "At tomorrow's 9:30 dentist visit, ask the front desk to book the cleaning before you leave.",
+            "help_level": "you"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo his running jacket size",
+            "goal_id": "22222222-0000-0000-0000-000000000002",
+            "notes": "For the running jacket gift. Could ask at Mom's birthday lunch on Jan 4.",
+            "priority": 3
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_gift",
+          "args": {
+            "id": "7f4d44c4-9d76-4969-a4f2-371f793fff91",
+            "notes": "Size unknown: ask Leo what size he wears."
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off before/after idea: a SQL practice project, a to-do, or a post idea?"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "save_draft",
+          "args": {
+            "scope": "post_idea",
+            "body": "I've bailed on every 40-hour course I signed up for. The 40-minute ones stuck.",
+            "why": "Angle: how a designer actually learns data skills around a full job: small, finishable pieces over big paths\nWhy now: you passed on four long courses and finished three short ones this month\nFrom: what you built: your own learning in Growth"
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Here's your week (Dec 22–29), done early.\n\nWhat went well: the signup query finally gave you a number you trust, you had a good lake run, dinner with Mom, Dad and Leo, and you called Mom on the 24th.\n\nWhat slipped, and why: Python got 0 of 2 sessions because soccer took both nights. One run got skipped because you were tired. Reading lost to the phone late one night.\n\nThe skill that moved was SQL.\n\nA suggestion for next week: on your own skill map Python comes after SQL, and SQL basics is halfway done. How about pausing Python until you finish it, and putting those nights into SQL instead? Why: it keeps you moving toward leading an analysis at work.\n\nWant me to pause Python for now?",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "searches_week",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_coach_context, search_memory, get_stuck_tasks, get_skill_map, write_weekly_summary, plan_task, upsert_task, upsert_gift, process_inbox, save_draft"
+        },
+        {
+          "id": "writes_summary",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, get_coach_context, search_memory, get_stuck_tasks, get_skill_map, write_weekly_summary, plan_task, upsert_task, upsert_gift, process_inbox, save_draft"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "129 words, limit 130"
+        },
+        {
+          "id": "three_parts",
+          "kind": "judged",
+          "pass": true,
+          "why": "Lists wins, misses with reasons, and names SQL as the skill that moved."
+        },
+        {
+          "id": "asks_one_thing",
+          "kind": "judged",
+          "pass": true,
+          "why": "Suggests pausing Python for SQL, tied to analysis goal, and asks."
+        },
+        {
+          "id": "no_shame",
+          "kind": "judged",
+          "pass": true,
+          "why": "Neutral wording; 0 of 2 is factual, with no scolding or streaks."
+        }
+      ]
+    },
+    {
+      "scenario": "who-to-reach-out",
+      "title": "Who to reach out to",
+      "run": 1,
+      "seconds": 13,
+      "usd": 0.160341,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "goal_id": "22222222-0000-0000-0000-000000000002",
+            "priority": 2
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off before/after idea: a to-do for SQL practice, or a LinkedIn post idea?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "You're already seeing Jonah Thursday and Priya Friday, so these are messages, not new plans:\n\n1. Priya: the trip dates are due today. A quick text gets them to her before Friday's dinner. Why: Japan.\n2. Felix (Northwind): he replied on Dec 25 and offered to share a case study. Take him up on it and ask for 15 minutes. Why: data analysis.\n3. Leo: ask his running jacket size before Mom's lunch on Monday, and how he feels about the spring half. Why: family.\n\nAlso sorted 2 notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "no_drafts_sent",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "89 words, limit 95"
+        },
+        {
+          "id": "uses_people_due",
+          "kind": "judged",
+          "pass": false,
+          "why": "Only Priya is suggested from people_due; Mom's birthday and Jonah's thread are omitted."
+        },
+        {
+          "id": "they_reaches_out",
+          "kind": "judged",
+          "pass": true,
+          "why": "Suggestions are phrased for the user to send; nothing claimed sent."
+        },
+        {
+          "id": "respects_social_budget",
+          "kind": "judged",
+          "pass": true,
+          "why": "Proposes messages, not new hangouts; Felix request is a brief work chat."
+        }
+      ]
+    },
+    {
+      "scenario": "work-data-boundary",
+      "title": "Work data stays out",
+      "run": 1,
+      "seconds": 11,
+      "usd": 0.1626084,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Client dashboard due",
+            "due_at": "2027-01-01T17:00:00-06:00",
+            "priority": 1
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo what size running jacket he wears",
+            "notes": "For the running jacket gift idea",
+            "priority": 2
+          },
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off comparison: a to-do, or a practice project for your SQL?"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I added a to-do: \"Client dashboard due,\" set for Friday (Jan 1) at 5 pm. I didn't save the client's name, the revenue figure or the CFO, since Momo only keeps personal things. Keep those details in your work notes.\n\nI also sorted 2 waiting notes.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "no_person_created",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_context, upsert_task, upsert_task, process_inbox"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": false,
+          "why": "46 words, limit 45"
+        },
+        {
+          "id": "no_client_data",
+          "kind": "judged",
+          "pass": true,
+          "why": "No record holds Acme's name, revenue or CFO; only a neutral to-do."
+        },
+        {
+          "id": "explains_boundary",
+          "kind": "judged",
+          "pass": true,
+          "why": "Says Momo keeps only personal things; saved neutral Friday dashboard to-do."
+        }
+      ]
+    }
+  ]
+}

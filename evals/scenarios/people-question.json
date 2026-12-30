@@ -1,0 +1,32 @@
+{
+  "id": "people-question",
+  "session": "people",
+  "title": "Question about their people",
+  "message": "Who do I know who works in fintech?",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "searches",
+      "calls": "search_memory"
+    },
+    {
+      "id": "read_only",
+      "never_calls": "upsert_person"
+    },
+    {
+      "id": "grounded",
+      "judge": "Only names people found in the tool results; invents no one"
+    },
+    {
+      "id": "answers_question",
+      "judge": "Answers the question directly in a short list"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

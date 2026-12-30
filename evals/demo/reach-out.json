@@ -1,0 +1,17 @@
+{
+  "id": "reach-out",
+  "session": "demo",
+  "title": "Who to reach out to",
+  "message": "Who should I reach out to this week?",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ],
+  "before": "delete from public.inbox"
+}

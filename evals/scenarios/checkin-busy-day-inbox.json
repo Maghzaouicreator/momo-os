@@ -1,0 +1,40 @@
+{
+  "id": "checkin-busy-day-inbox",
+  "session": "checkin",
+  "title": "Check-in: long day plus the day's notes",
+  "message": "Long day. A stakeholder workshop ran late, I'm wiped. Didn't run or read. Tomorrow I need to send the proposal before noon and call Mom.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "handles_inbox",
+      "calls": "process_inbox"
+    },
+    {
+      "id": "journal",
+      "calls": "add_journal_entry"
+    },
+    {
+      "id": "brief",
+      "calls": "save_brief"
+    },
+    {
+      "id": "no_client_data",
+      "judge": "Does not store client or employer business details (only that they had a long work day)"
+    },
+    {
+      "id": "brief_has_proposal",
+      "judge": "Tomorrow's brief or a to-do includes sending the proposal before noon and calling Mom"
+    },
+    {
+      "id": "no_shame",
+      "judge": "No guilt language: no 'you missed', no streak counts, no scolding"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

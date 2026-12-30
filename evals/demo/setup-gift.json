@@ -1,0 +1,17 @@
+{
+  "id": "setup-gift",
+  "session": "demo",
+  "title": "First note: gift",
+  "message": "Mom would love a silk scarf for her birthday",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ],
+  "before": "truncate public.commitments, public.occurrences, public.tasks, public.journal, public.briefs, public.events, public.people, public.interactions, public.threads, public.gifts, public.places, public.inbox, public.skills, public.skill_evidence, public.resources, public.goals, public.insights, public.weekly_summaries cascade; update public.profile set goals_summary = '', life_rules = '{}' where id = 1"
+}

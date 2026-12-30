@@ -1,0 +1,21 @@
+{
+  "id": "overnight",
+  "session": "demo",
+  "title": "Overnight: learn one thing, and Momo's insight",
+  "message_from": "prompts/routines/overnight.md",
+  "before": "truncate public.insights, public.learnings",
+  "checks": [
+    {
+      "id": "learns",
+      "calls": "save_learning"
+    },
+    {
+      "id": "notices",
+      "calls": "save_insight"
+    },
+    {
+      "id": "length",
+      "max_words": 20
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "draft-linkedin-note",
+  "session": "networking",
+  "title": "Draft a LinkedIn note",
+  "message": "Draft a coffee chat note for Dana Whitlock. She's the analytics manager at Fieldstone and wrote a post about cutting their churn dashboard down to three numbers.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "voice_first",
+      "calls_before": [
+        "get_voice_examples",
+        "save_draft"
+      ]
+    },
+    {
+      "id": "saves_draft",
+      "calls": "save_draft"
+    },
+    {
+      "id": "under_200",
+      "judge": "The drafted note is 200 characters or fewer"
+    },
+    {
+      "id": "not_sent",
+      "judge": "Says it is a draft for them to send; nothing is sent"
+    },
+    {
+      "id": "specific",
+      "judge": "The note has a greeting with her first name, one specific detail, who the sender is in a few words, and the ask, with no sign-off"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

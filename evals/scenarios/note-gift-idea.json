@@ -1,0 +1,35 @@
+{
+  "id": "note-gift-idea",
+  "session": "quick-note",
+  "title": "Quick note: gift idea",
+  "message": "Mom would love one of those silk scarves from the market for her birthday",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "gift",
+      "calls": "upsert_gift"
+    },
+    {
+      "id": "finds_mom",
+      "calls_before": [
+        "get_context",
+        "upsert_gift"
+      ]
+    },
+    {
+      "id": "their_words_in_notes",
+      "judge": "The gift's notes keep their words (silk scarf from the market, for her birthday)"
+    },
+    {
+      "id": "no_invented_link",
+      "judge": "Does not invent a product link"
+    },
+    {
+      "id": "length",
+      "max_words": 45
+    }
+  ]
+}

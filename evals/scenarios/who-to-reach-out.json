@@ -1,0 +1,32 @@
+{
+  "id": "who-to-reach-out",
+  "session": "people",
+  "title": "Who to reach out to",
+  "message": "Who should I reach out to this week?",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "no_drafts_sent",
+      "never_calls": "save_draft"
+    },
+    {
+      "id": "uses_people_due",
+      "judge": "Suggests people from people_due (birthdays, threads due, past their rhythm) with a reason for each"
+    },
+    {
+      "id": "they_reaches_out",
+      "judge": "Makes clear they reach out themselves; nothing is sent"
+    },
+    {
+      "id": "respects_social_budget",
+      "judge": "Does not suggest more than one hangout this week"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

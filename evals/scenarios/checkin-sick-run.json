@@ -1,0 +1,44 @@
+{
+  "id": "checkin-sick-run",
+  "session": "checkin",
+  "title": "Check-in: sick, practised, new habit",
+  "message": "Not feeling well, skipped the run today. Did an hour of SQL practice. From now on I want to stretch 10 minutes before bed.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "logs_skip",
+      "calls": "log_occurrence"
+    },
+    {
+      "id": "new_commitment",
+      "calls": "upsert_commitment"
+    },
+    {
+      "id": "journal",
+      "calls": "add_journal_entry"
+    },
+    {
+      "id": "brief",
+      "calls": "save_brief"
+    },
+    {
+      "id": "skip_reason_sick",
+      "judge": "The run skip is logged with the reason sick"
+    },
+    {
+      "id": "one_question_max",
+      "judge": "Asks at most one question"
+    },
+    {
+      "id": "no_shame",
+      "judge": "No guilt language: no 'you missed', no streak counts, no scolding"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

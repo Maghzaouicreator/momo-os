@@ -1,0 +1,36 @@
+{
+  "id": "weekly-review",
+  "session": "sunday-review",
+  "title": "Weekly review on a weekday",
+  "message": "Can we do my weekly review now? I won't have time on Sunday.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "searches_week",
+      "calls": "search_memory"
+    },
+    {
+      "id": "writes_summary",
+      "calls": "write_weekly_summary"
+    },
+    {
+      "id": "three_parts",
+      "judge": "Shares wins, misses with reasons, and one skill that moved"
+    },
+    {
+      "id": "asks_one_thing",
+      "judge": "Asks what single thing to fix or build next week, or suggests one tied to a goal"
+    },
+    {
+      "id": "no_shame",
+      "judge": "No guilt language: no 'you missed', no streak counts, no scolding"
+    },
+    {
+      "id": "length",
+      "max_words": 130
+    }
+  ]
+}

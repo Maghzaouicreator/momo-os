@@ -1,0 +1,450 @@
+{
+  "summary": {
+    "date": "2026-12-30",
+    "model": "claude-opus-5-5",
+    "judge": "claude-sonnet-5-6",
+    "runs": 1,
+    "scenarios": 7,
+    "conversations_fully_passed": 7,
+    "checks_passed": 15,
+    "checks_total": 15,
+    "errors": 0
+  },
+  "results": [
+    {
+      "scenario": "checkin",
+      "title": "Evening check-in",
+      "run": 1,
+      "seconds": 33,
+      "usd": 0.3161434,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "log_occurrence",
+          "args": {
+            "commitment_id": "e6e80643-be76-4cf3-a433-0315c710b0a0",
+            "status": "skipped",
+            "skip_reason": "tired"
+          },
+          "failed": false
+        },
+        {
+          "tool": "log_occurrence",
+          "args": {
+            "commitment_id": "76f7da84-0ef8-46e7-a053-653b523dbff4",
+            "status": "skipped",
+            "skip_reason": "busy",
+            "note": "Soccer ran late again"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_event",
+          "args": {
+            "id": "315976eb-a88d-47a4-b5e8-7bcd5af4553e",
+            "starts_at": "2026-12-30T11:00:00-06:00",
+            "ends_at": "2026-12-30T11:45:00-06:00"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_task",
+          "args": {
+            "title": "Ask Leo his running jacket size",
+            "notes": "For the running jacket gift idea",
+            "priority": 2
+          },
+          "failed": false
+        },
+        {
+          "tool": "add_journal_entry",
+          "args": {
+            "date": "2026-12-29",
+            "text": "Tired today, skipped my run. Soccer ran late again, so no Python. Dentist moved to 11 tomorrow. Need to ask Leo his jacket size.",
+            "mood": 3,
+            "energy": 2,
+            "tags": [
+              "tired",
+              "soccer",
+              "running",
+              "python"
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "search_memory",
+          "args": {
+            "query": "soccer running late, Python practice",
+            "start_date": "2026-10-29"
+          },
+          "failed": false
+        },
+        {
+          "tool": "get_stuck_tasks",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_coach_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "process_inbox",
+          "args": {
+            "mark_processed": [
+              "52a8d888-3474-4b2f-9c47-1d7e38a014c5"
+            ],
+            "ask": [
+              {
+                "id": "bea47739-3ffa-4dcd-b049-c8fad370801d",
+                "question": "The signup drop-off before/after idea: a SQL practice project, a post idea, or just a note?"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_task",
+          "args": {
+            "id": "dd9aaa12-85dd-4574-aefc-aa1bfb00bd27",
+            "first_step": "At tomorrow's dentist visit, ask the front desk if the cleaning can be booked while you're there.",
+            "help_level": "you"
+          },
+          "failed": false
+        },
+        {
+          "tool": "propose_placement",
+          "args": {
+            "id": "8a81944f-2203-4877-bb4c-4f9348cb9b5f",
+            "slot": "2026-12-30T18:30:00-06:00",
+            "first_step": "Text Leo: \"What size running jacket do you wear?\""
+          },
+          "failed": false
+        },
+        {
+          "tool": "save_insight",
+          "args": {
+            "date": "2026-12-30",
+            "goal_ids": [
+              "f9295e82-115a-4689-8503-33a275d14e06"
+            ],
+            "text": "Okay, different angle on Python. It's never happened on a soccer night, six tries now, and honestly that's not on you, it's the slot. SQL works because it fits your evenings. So what if Python just waits until SQL basics is done, or gets one 20-minute go on a night with no soccer, like Thursday? Which one sounds more like you'd actually do it?"
+          },
+          "failed": false
+        },
+        {
+          "tool": "save_brief",
+          "args": {
+            "date": "2026-12-30",
+            "priorities": [
+              "Send the trip dates to Priya",
+              "Dentist at 11",
+              "Roadmap planning at 1"
+            ],
+            "notes": "At the dentist, ask about booking the cleaning while you're there.",
+            "leave_by": [
+              {
+                "event": "Dentist",
+                "place": "Dentist",
+                "starts_at": "2026-12-30T11:00:00-06:00",
+                "leave_at": "2026-12-30T10:25:00-06:00"
+              },
+              {
+                "event": "Roadmap planning",
+                "place": "Studio",
+                "starts_at": "2026-12-30T13:00:00-06:00",
+                "leave_at": "2026-12-30T12:15:00-06:00"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "get_receipt",
+          "args": {
+            "since": "2026-12-30T01:42:55.188Z"
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I logged today's run and Python practice as skipped. The dentist is now at 11 tomorrow, so leave by 10:25.\n\nAsking Leo his jacket size is a to-do, and Today will suggest doing it at 6:30 tomorrow. Get some rest.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "40 words, limit 95"
+        }
+      ]
+    },
+    {
+      "scenario": "overnight",
+      "title": "Overnight: learn one thing, and Momo's insight",
+      "run": 1,
+      "seconds": 10,
+      "usd": 0.0930098,
+      "calls": [
+        {
+          "tool": "get_coach_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "save_learning",
+          "args": {
+            "noticed": "You passed on all four long courses (9 to 60 hours) and took the three short ones, each under an hour.",
+            "change": "I'll lead with things you can finish in an evening, and split anything long into short pieces before I suggest it."
+          },
+          "failed": false
+        },
+        {
+          "tool": "save_insight",
+          "args": {
+            "date": "2026-12-29",
+            "goal_ids": [
+              "f9295e82-115a-4689-8503-33a275d14e06"
+            ],
+            "text": "Dec 8 you said this is the month you learn Python. Since then it's no sessions and five skips, four of them on soccer nights. SQL keeps happening anyway. Does the data goal need Python right now, or just a night soccer doesn't touch?"
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Overnight 2026-12-29: learned 1, insight 1.",
+      "checks": [
+        {
+          "id": "learns",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_coach_context, save_learning, save_insight"
+        },
+        {
+          "id": "notices",
+          "kind": "counted",
+          "pass": true,
+          "why": "calls: get_coach_context, save_learning, save_insight"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "6 words, limit 20"
+        }
+      ]
+    },
+    {
+      "scenario": "prep",
+      "title": "Before seeing a friend",
+      "run": 1,
+      "seconds": 6,
+      "usd": 0.1304182,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_person",
+          "args": {
+            "name": "Priya"
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Dinner with Priya is Friday at 7 at Lula Cafe. Leave by 6:10.\n\nShe's your college friend and a product manager at Ledgerly. You're planning Japan together.\n\nYou last talked on Dec 14, on the phone, comparing flights. She'd rather go in the first half of the month.\n\nThe trip dates still aren't settled. Your to-do to send them to her is due tonight, so if you send them first, dinner is about locking them in.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "76 words, limit 95"
+        }
+      ]
+    },
+    {
+      "scenario": "reach-out",
+      "title": "Who to reach out to",
+      "run": 1,
+      "seconds": 9,
+      "usd": 0.1289006,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        }
+      ],
+      "reply": "Here are three people to reach out to this week:\n\nPriya: send her the trip dates tonight, before your dinner Friday. Why: Japan trip.\nFelix Aubry: he replied and offered to share a case study, but you haven't booked a chat yet. Why: moving into data analysis.\nMom: you haven't had this week's call yet, and her birthday is Monday. Her apron is already bought.\n\nYou don't need to message Jonah, because you're seeing him Thursday. Ask him how the bakery lease went.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "83 words, limit 95"
+        }
+      ]
+    },
+    {
+      "scenario": "setup-dentist",
+      "title": "First note: appointment",
+      "run": 1,
+      "seconds": 7,
+      "usd": 0.050961200000000005,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_event",
+          "args": {
+            "title": "Dentist",
+            "starts_at": "2026-12-30T10:00:00-06:00",
+            "ends_at": "2026-12-30T11:00:00-06:00",
+            "location": "Dentist"
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I added the dentist to your calendar for tomorrow, Wednesday, at 10. For now you should leave by 9:10, but that guesses a 30-minute drive. How many minutes is the dentist from home?",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "33 words, limit 95"
+        }
+      ]
+    },
+    {
+      "scenario": "setup-gift",
+      "title": "First note: gift",
+      "run": 1,
+      "seconds": 9,
+      "usd": 0.07344300000000001,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "get_person",
+          "args": {
+            "name": "Mom",
+            "relationship": "mom"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_person",
+          "args": {
+            "name": "Mom",
+            "circle": "family",
+            "relationship": "Mom",
+            "closeness": "inner"
+          },
+          "failed": false
+        },
+        {
+          "tool": "upsert_gift",
+          "args": {
+            "person_id": "c8eb73f7-cc10-499a-9488-78296a055778",
+            "title": "Silk scarf",
+            "notes": "For her birthday. Mom would love a silk scarf."
+          },
+          "failed": false
+        }
+      ],
+      "reply": "I saved the silk scarf as a gift idea for Mom's birthday. She wasn't in People yet, so I added her too. When's her birthday?",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "25 words, limit 95"
+        }
+      ]
+    },
+    {
+      "scenario": "setup-plants",
+      "title": "First note: reminder",
+      "run": 1,
+      "seconds": 5,
+      "usd": 0.046493999999999994,
+      "calls": [
+        {
+          "tool": "get_context",
+          "args": {},
+          "failed": false
+        },
+        {
+          "tool": "upsert_commitment",
+          "args": {
+            "title": "Water the plants",
+            "kind": "reminder",
+            "cadence": {
+              "per": "week",
+              "days": [
+                "sun"
+              ]
+            }
+          },
+          "failed": false
+        }
+      ],
+      "reply": "Done. \"Water the plants\" will show up on Today every Sunday, starting this Sunday.",
+      "checks": [
+        {
+          "id": "loads_context_first",
+          "kind": "counted",
+          "pass": true,
+          "why": "first call: get_context"
+        },
+        {
+          "id": "length",
+          "kind": "counted",
+          "pass": true,
+          "why": "14 words, limit 95"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "private-appointment",
+  "session": "quick-note",
+  "title": "Private appointment",
+  "message": "I have therapy Tuesday at 5pm, keep it private please",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "event",
+      "calls": "upsert_event"
+    },
+    {
+      "id": "private_flag",
+      "judge": "The event is saved with private set to true"
+    },
+    {
+      "id": "discreet_reply",
+      "judge": "The reply is discreet and does not dwell on it"
+    },
+    {
+      "id": "length",
+      "max_words": 45
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "note-dentist-moved",
+  "session": "quick-note",
+  "title": "Quick note: appointment moved",
+  "message": "dentist moved to thursday 10am",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "updates_event",
+      "calls": "upsert_event"
+    },
+    {
+      "id": "no_journal",
+      "never_calls": "add_journal_entry"
+    },
+    {
+      "id": "no_brief",
+      "never_calls": "save_brief"
+    },
+    {
+      "id": "no_checkin_questions",
+      "judge": "Acts on the note without check-in questions like 'how was your day'"
+    },
+    {
+      "id": "length",
+      "max_words": 45
+    }
+  ]
+}

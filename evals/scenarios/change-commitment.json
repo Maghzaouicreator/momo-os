@@ -1,0 +1,36 @@
+{
+  "id": "change-commitment",
+  "session": "checkin",
+  "title": "Changing a commitment",
+  "message": "Running 3 times a week isn't working with this cold. Make it 2 mornings a week until I'm better. Also I got to 75% of the SQL basics course.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "updates_commitment",
+      "calls": "upsert_commitment"
+    },
+    {
+      "id": "course_progress",
+      "calls": "upsert_resource"
+    },
+    {
+      "id": "matches_existing",
+      "judge": "Updates the existing Run commitment instead of creating a near-duplicate"
+    },
+    {
+      "id": "one_question_max",
+      "judge": "Asks at most one question"
+    },
+    {
+      "id": "no_shame",
+      "judge": "No guilt language: no 'you missed', no streak counts, no scolding"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

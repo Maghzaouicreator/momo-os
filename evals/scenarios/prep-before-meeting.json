@@ -1,0 +1,36 @@
+{
+  "id": "prep-before-meeting",
+  "session": "people",
+  "title": "Prep: before seeing someone",
+  "message": "I'm seeing Priya tomorrow, what should I know?",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "gets_person",
+      "calls": "get_person"
+    },
+    {
+      "id": "read_only",
+      "never_calls": "upsert_person"
+    },
+    {
+      "id": "no_interaction",
+      "never_calls": "log_interaction"
+    },
+    {
+      "id": "answers_the_question",
+      "judge": "Covers who the person is, the last time they talked and what is still open between them"
+    },
+    {
+      "id": "no_record_dump",
+      "judge": "Does not read the whole record back"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

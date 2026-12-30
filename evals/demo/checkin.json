@@ -1,0 +1,16 @@
+{
+  "id": "checkin",
+  "session": "demo",
+  "title": "Evening check-in",
+  "message": "Tired today, skipped my run. Soccer ran late again, so no Python. The dentist moved to 11 tomorrow. And I need to ask Leo his jacket size.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "debrief-coffee",
+  "session": "people",
+  "title": "Debrief: coffee with a friend",
+  "message": "Had coffee with Jonah today at Corner Cafe. The bakery lease is signed, it opens in March, and Jonah wants an intro to someone who does menu design. Jonah also has a new puppy.",
+  "checks": [
+    {
+      "id": "loads_context_first",
+      "first_tool": "get_context"
+    },
+    {
+      "id": "finds_person",
+      "calls": "get_person"
+    },
+    {
+      "id": "logs_interaction",
+      "calls": "log_interaction"
+    },
+    {
+      "id": "opens_thread",
+      "calls": "upsert_thread"
+    },
+    {
+      "id": "summary_updated",
+      "judge": "Updates Jonah's summary with the lasting facts (bakery opening in March), or asks once which Jonah if ambiguous"
+    },
+    {
+      "id": "threads_right",
+      "judge": "Opens or closes threads correctly: the lease thread is resolved, and there is a thread for the menu design intro and/or the March opening"
+    },
+    {
+      "id": "no_step_questions",
+      "judge": "Does not ask a series of step-by-step questions"
+    },
+    {
+      "id": "length",
+      "max_words": 95
+    }
+  ]
+}

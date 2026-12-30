@@ -1,0 +1,23 @@
+{
+  "name": "momo-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A personal operating system you talk to for two minutes a day. Claude remembers, sorts and prepares.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "postinstall": "npm --prefix app install",
+    "demo": "npm --prefix app run demo",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "setup": "node scripts/setup.mjs",
+    "setup:local": "node scripts/setup.mjs local",
+    "connector": "node scripts/setup.mjs connector",
+    "claude-key": "node scripts/setup.mjs claude-key",
+    "prompts": "node scripts/build-prompts.mjs",
+    "test": "node scripts/test.mjs",
+    "test:api": "node scripts/smoke-test.mjs",
+    "evals": "node evals/run.mjs"
+  }
+}
