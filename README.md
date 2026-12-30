@@ -60,7 +60,7 @@ No account, no key, no database to install. To use it with your own life, follow
 ## How it's built
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Inter, -apple-system, sans-serif", "primaryColor": "#f7f1e8", "primaryTextColor": "#1c1b1a", "primaryBorderColor": "#d9cfbf", "lineColor": "#8d8a85", "edgeLabelBackground": "#f7f1e8", "tertiaryTextColor": "#1c1b1a"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f7f1e8", "primaryTextColor": "#1c1b1a", "primaryBorderColor": "#d9cfbf", "lineColor": "#8d8a85", "edgeLabelBackground": "#f7f1e8", "tertiaryTextColor": "#1c1b1a"}}}%%
 flowchart TB
   you([You]) -->|talk| claude[Claude app]
   you -->|talk or tap| app[Momo OS app]
