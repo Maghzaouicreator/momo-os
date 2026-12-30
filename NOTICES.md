@@ -2,8 +2,6 @@
 
 Momo OS includes or adapts code from the projects below. Only MIT and Apache-2.0 code is used. Other personal CRMs (Monica, Nametag, PingCRM, Contrack, Bonds) informed ideas only; no code was taken from them.
 
-The visual language is inspired by Oura's app. Momo OS is not affiliated with Oura, and uses none of its assets.
-
 ## PGlite and its pgvector extension
 
 https://github.com/electric-sql/pglite

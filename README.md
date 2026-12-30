@@ -114,7 +114,7 @@ docs/        self-hosting, case study, design decisions, glossary
 
 ## Credits
 
-Built by Mohamed Maghzaoui with [Claude Code](https://claude.com/claude-code). The look is inspired by Oura's app; the project isn't affiliated with Oura or Anthropic. Third-party code is listed in [NOTICES.md](NOTICES.md).
+Built by Mohamed Maghzaoui with [Claude Code](https://claude.com/claude-code). Third-party code is listed in [NOTICES.md](NOTICES.md).
 
 [MIT license](LICENSE)
 
